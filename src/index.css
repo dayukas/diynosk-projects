@@ -1,1 +1,138 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-obsidian: #F8F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F1F5;
+  --border-hairline: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text-ink: #09090B;
+  --text-muted: #52525B;
+  --text-subtle: #71717A;
+  --text-violet-soft: #C82C13;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-obsidian: #09090B;
+  --bg-surface: #111114;
+  --bg-elevated: #18181C;
+  --border-hairline: #27272A;
+  --border-strong: #52525B;
+  --text-ink: #FAFAFA;
+  --text-muted: #A1A1AA;
+  --text-subtle: #71717A;
+  --text-violet-soft: #F2634A;
+}
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-obsidian: var(--bg-obsidian);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-violet-accent: #E7381C;
+  --color-violet-hover: #C82C13;
+  --color-violet-soft: var(--text-violet-soft);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-obsidian);
+    color: var(--text-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="ar"],
+  html[dir="rtl"] {
+    font-family: "Cairo", system-ui, sans-serif;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] .font-display,
+  html[dir="rtl"] .font-display {
+    font-family: "Cairo", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] .font-mono[dir="ltr"] {
+    unicode-bidi: isolate;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth scroll-reveal animations (GPU-composited transform + opacity only) */
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 22px, 0);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-scale {
+  transform: translate3d(0, 14px, 0) scale(0.975);
+}
+
+.reveal-start {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.reveal-end {
+  transform: translate3d(18px, 0, 0);
+}
+
+html[dir="rtl"] .reveal-start {
+  transform: translate3d(18px, 0, 0);
+}
+
+html[dir="rtl"] .reveal-end {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

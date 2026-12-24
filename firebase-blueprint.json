@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "OfficialProject": {
+      "title": "OfficialProject",
+      "description": "A project showcase record managed by the Diynosk team for DIYNOSK OFFICIAL.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Music Application",
+            "Desktop Automation Software",
+            "Anime Streaming Platform",
+            "Movies & Series Streaming Platform",
+            "Artificial Intelligence Platform",
+            "Web Platform"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Live", "Available", "In Development", "Planned"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "isUpcoming": {
+          "type": "boolean"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3500
+        },
+        "features": {
+          "type": "array",
+          "description": "Bounded list of up to 15 feature bullets."
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Bounded list of up to 15 confirmed technology labels."
+        },
+        "visualPreset": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "music",
+            "anime",
+            "movies",
+            "autoclicker",
+            "blueprint-grid",
+            "blueprint-wave",
+            "blueprint-nodes"
+          ]
+        },
+        "imageSrc": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "projectUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "linkType": {
+          "type": "string",
+          "enum": ["website", "github-release"]
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isPlaceholderUrl": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "category",
+        "status",
+        "featured",
+        "isUpcoming",
+        "shortDescription",
+        "overview",
+        "description",
+        "features",
+        "technologies",
+        "visualPreset",
+        "imageSrc",
+        "projectUrl",
+        "linkType",
+        "ctaLabel",
+        "isPlaceholderUrl",
+        "visibility",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/official_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/OfficialProject" },
+      "description": "Public showcase and upcoming project records for DIYNOSK OFFICIAL."
+    },
+    "/admins/{userId}": {
+      "schema": "AdminMarker",
+      "description": "Read-self-only admin marker documents managed out-of-band."
+    }
+  }
+}

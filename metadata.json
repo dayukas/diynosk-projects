@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Diynosk Projects",
+  "description": "A curated library for browsing, documenting, organizing, and building Diynosk DIY maker projects.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

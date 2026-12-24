@@ -1,0 +1,161 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'matrixcpm.acc114@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeUrlOrEmpty(url) {
+      return url is string && url.size() <= 500 && (
+        url == '' ||
+        url.matches('^https://.*') ||
+        url.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$')
+      );
+    }
+
+    function isValidStringList(list, maxLen) {
+      return list is list &&
+        list.size() <= maxLen &&
+        (list.size() == 0 || list[0] is string);
+    }
+
+    function isValidOfficialProject(data) {
+      return data.slug is string && isValidId(data.slug) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        data.category is string && data.category in [
+          'Music Application',
+          'Desktop Automation Software',
+          'Anime Streaming Platform',
+          'Movies & Series Streaming Platform',
+          'Artificial Intelligence Platform',
+          'Web Platform'
+        ] &&
+        data.status is string && data.status in ['Live', 'Available', 'In Development', 'Planned'] &&
+        data.featured is bool &&
+        data.isUpcoming is bool &&
+        data.shortDescription is string && data.shortDescription.size() >= 10 && data.shortDescription.size() <= 320 &&
+        data.overview is string && data.overview.size() <= 800 &&
+        data.description is string && data.description.size() <= 3500 &&
+        isValidStringList(data.features, 15) &&
+        isValidStringList(data.technologies, 15) &&
+        data.visualPreset is string && data.visualPreset in [
+          'ai',
+          'music',
+          'anime',
+          'movies',
+          'autoclicker',
+          'blueprint-grid',
+          'blueprint-wave',
+          'blueprint-nodes'
+        ] &&
+        isSafeUrlOrEmpty(data.imageSrc) &&
+        isSafeUrlOrEmpty(data.projectUrl) &&
+        data.linkType is string && data.linkType in ['website', 'github-release'] &&
+        data.ctaLabel is string && data.ctaLabel.size() <= 60 &&
+        data.isPlaceholderUrl is bool &&
+        data.visibility is string && data.visibility in ['public', 'private'] &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function hasValidOfficialProjectKeys(data) {
+      return data.keys().hasAll([
+        'slug', 'name', 'category', 'status', 'featured', 'isUpcoming',
+        'shortDescription', 'overview', 'description', 'features', 'technologies',
+        'visualPreset', 'imageSrc', 'projectUrl', 'linkType', 'ctaLabel',
+        'isPlaceholderUrl', 'visibility', 'ownerId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'slug', 'name', 'category', 'status', 'featured', 'isUpcoming',
+        'shortDescription', 'overview', 'description', 'features', 'technologies',
+        'visualPreset', 'imageSrc', 'projectUrl', 'linkType', 'ctaLabel',
+        'isPlaceholderUrl', 'visibility', 'ownerId', 'createdAt', 'updatedAt'
+      ]);
+    }
+
+    // -------------------------------------------------------------------------
+    // /official_projects/{projectId}
+    // -------------------------------------------------------------------------
+    match /official_projects/{projectId} {
+      allow get: if isValidId(projectId) && (
+        existing().visibility == 'public' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().visibility == 'public' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(projectId) &&
+        hasValidOfficialProjectKeys(incoming()) &&
+        isValidOfficialProject(incoming()) &&
+        incoming().slug == projectId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(projectId) &&
+        isValidOfficialProject(incoming()) &&
+        incoming().slug == existing().slug &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'category', 'status', 'featured', 'isUpcoming',
+              'shortDescription', 'overview', 'description', 'features',
+              'technologies', 'visualPreset', 'imageSrc', 'projectUrl',
+              'linkType', 'ctaLabel', 'isPlaceholderUrl', 'visibility', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerified() &&
+        isValidId(projectId) &&
+        (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // -------------------------------------------------------------------------
+    // /admins/{userId} (Read-self only; writes managed out-of-band)
+    // -------------------------------------------------------------------------
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

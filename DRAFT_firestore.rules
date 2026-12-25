@@ -1,0 +1,198 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'fykemy7685@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprints
+    function isValidDsProject(data) {
+      return data.keys().hasAll([
+        'title', 'summary', 'category', 'authorId', 'authorName', 'authorHandle',
+        'datasetName', 'datasetSize', 'framework', 'metricLabel', 'metricValue',
+        'latencyMs', 'architecture', 'methodology', 'codeSnippet',
+        'starsCount', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'summary', 'category', 'authorId', 'authorName', 'authorHandle',
+        'datasetName', 'datasetSize', 'framework', 'metricLabel', 'metricValue',
+        'latencyMs', 'architecture', 'methodology', 'codeSnippet', 'repoUrl', 'notebookUrl',
+        'starsCount', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+      data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 360 &&
+      data.category in ['Computer Vision', 'NLP & LLMs', 'Time Series', 'Tabular ML', 'Reinforcement Learning'] &&
+      data.authorId is string && isValidId(data.authorId) &&
+      data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 60 &&
+      data.authorHandle is string && data.authorHandle.size() >= 2 && data.authorHandle.size() <= 40 &&
+      data.datasetName is string && data.datasetName.size() >= 2 && data.datasetName.size() <= 100 &&
+      data.datasetSize is string && data.datasetSize.size() >= 2 && data.datasetSize.size() <= 40 &&
+      data.framework is string && data.framework.size() >= 2 && data.framework.size() <= 40 &&
+      data.metricLabel is string && data.metricLabel.size() >= 2 && data.metricLabel.size() <= 40 &&
+      data.metricValue is string && data.metricValue.size() >= 1 && data.metricValue.size() <= 24 &&
+      data.latencyMs is number && data.latencyMs >= 0 && data.latencyMs <= 100000 &&
+      data.architecture is string && data.architecture.size() >= 2 && data.architecture.size() <= 80 &&
+      data.methodology is string && data.methodology.size() >= 10 && data.methodology.size() <= 2000 &&
+      data.codeSnippet is string && data.codeSnippet.size() >= 5 && data.codeSnippet.size() <= 2500 &&
+      (!('repoUrl' in data) || (data.repoUrl is string && data.repoUrl.size() <= 240)) &&
+      (!('notebookUrl' in data) || (data.notebookUrl is string && data.notebookUrl.size() <= 240)) &&
+      data.starsCount is int && data.starsCount >= 0 && data.starsCount <= 1000000 &&
+      data.status in ['published', 'archived'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidProjectStar(data, projectId, userId) {
+      return data.keys().hasAll(['userId', 'projectId', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'projectId', 'createdAt']) &&
+        data.userId == userId &&
+        data.projectId == projectId &&
+        data.createdAt == request.time;
+    }
+
+    function isValidTeamMember(data, memberId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'specialty', 'bio', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'specialty', 'bio', 'updatedAt']) &&
+        data.uid == memberId &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 60 &&
+        data.role is string && data.role.size() >= 2 && data.role.size() <= 60 &&
+        data.specialty is string && data.specialty.size() >= 2 && data.specialty.size() <= 120 &&
+        data.bio is string && data.bio.size() >= 5 && data.bio.size() <= 400 &&
+        data.updatedAt == request.time;
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (
+        existing().status == 'published' ||
+        (isSignedIn() && existing().authorId == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().status == 'published' ||
+        (isSignedIn() && existing().authorId == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidDsProject(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().starsCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidDsProject(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'summary', 'category', 'datasetName', 'datasetSize',
+            'framework', 'metricLabel', 'metricValue', 'latencyMs', 'architecture',
+            'methodology', 'codeSnippet', 'repoUrl', 'notebookUrl', 'status', 'updatedAt'
+          ])) ||
+          (existing().authorId == request.auth.uid &&
+            existing().status != 'archived' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'summary', 'category', 'datasetName', 'datasetSize',
+              'framework', 'metricLabel', 'metricValue', 'latencyMs', 'architecture',
+              'methodology', 'codeSnippet', 'repoUrl', 'notebookUrl', 'status', 'updatedAt'
+            ])) ||
+          (existing().status == 'published' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['starsCount', 'updatedAt']) &&
+            incoming().starsCount == existing().starsCount + 1 &&
+            !exists(/databases/$(database)/documents/projects/$(projectId)/stars/$(request.auth.uid)) &&
+            existsAfter(/databases/$(database)/documents/projects/$(projectId)/stars/$(request.auth.uid))) ||
+          (existing().status == 'published' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['starsCount', 'updatedAt']) &&
+            incoming().starsCount == existing().starsCount - 1 &&
+            exists(/databases/$(database)/documents/projects/$(projectId)/stars/$(request.auth.uid)) &&
+            !existsAfter(/databases/$(database)/documents/projects/$(projectId)/stars/$(request.auth.uid)))
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        (existing().authorId == request.auth.uid || isAdmin());
+
+      match /stars/{userId} {
+        allow get: if isValidId(projectId) &&
+          isValidId(userId) &&
+          isSignedIn() &&
+          request.auth.uid == userId;
+
+        allow list: if isSignedIn() && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(userId) &&
+          request.auth.uid == userId &&
+          isValidProjectStar(incoming(), projectId, userId) &&
+          exists(/databases/$(database)/documents/projects/$(projectId)) &&
+          get(/databases/$(database)/documents/projects/$(projectId)).data.status == 'published' &&
+          getAfter(/databases/$(database)/documents/projects/$(projectId)).data.starsCount ==
+            get(/databases/$(database)/documents/projects/$(projectId)).data.starsCount + 1;
+
+        allow delete: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(userId) &&
+          request.auth.uid == userId &&
+          exists(/databases/$(database)/documents/projects/$(projectId)) &&
+          getAfter(/databases/$(database)/documents/projects/$(projectId)).data.starsCount ==
+            get(/databases/$(database)/documents/projects/$(projectId)).data.starsCount - 1;
+      }
+    }
+
+    match /teamMembers/{memberId} {
+      allow get: if isValidId(memberId);
+      allow list: if existing().uid is string && existing().uid.size() > 0;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(memberId) &&
+        request.auth.uid == memberId &&
+        isValidTeamMember(incoming(), memberId);
+
+      allow update: if isVerifiedUser() &&
+        isValidId(memberId) &&
+        (request.auth.uid == memberId || isAdmin()) &&
+        isValidTeamMember(incoming(), memberId) &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'role', 'specialty', 'bio', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && isValidId(memberId) && isAdmin();
+    }
+  }
+}

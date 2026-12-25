@@ -40,10 +40,10 @@ export const ScrollProgressBar: React.FC = () => {
       className="absolute inset-x-0 bottom-0 h-[1.5px] pointer-events-none overflow-hidden"
     >
       <div
-        className="h-full w-full bg-gradient-to-r from-[#E7381C] via-[#F2634A] to-[#C82C13] dark:to-[#FF7A61] origin-left rtl:origin-right will-change-transform transition-opacity duration-200"
+        className="h-full w-full bg-gradient-to-r from-[#B01235] via-[#D01840] to-[#F06078] origin-left rtl:origin-right will-change-transform transition-opacity duration-200"
         style={{
           transform: `scaleX(${progress})`,
-          opacity: progress > 0.005 ? 1 : 0,
+          opacity: progress > 0.02 ? 1 : 0,
         }}
       />
     </div>

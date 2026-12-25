@@ -101,6 +101,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         features: ar.features,
         technologies: ar.technologies,
         ctaLabel: ar.ctaLabel || project.ctaLabel,
+        secondaryLabel: ar.secondaryLabel || project.secondaryLabel,
         isVisualPreview: project.isVisualPreview,
         linkType: project.linkType,
         screenshots: project.screenshots.map((shot) => ({

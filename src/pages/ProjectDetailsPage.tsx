@@ -3,18 +3,30 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
   Download,
   Edit3,
   ExternalLink,
+  Play,
+  ShieldCheck,
   Trash2,
+  X,
 } from 'lucide-react';
 import { isValidLiveUrl } from '../data/projects';
 import { useProjects, SaveProjectPayload } from '../context/ProjectsContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { AddEditProjectModal } from '../components/AddEditProjectModal';
+import { LiveProductPreview, LIVE_WEB_APPS } from '../components/LiveProductPreview';
+import {
+  formatBytes,
+  formatShortDate,
+  getAssetExtensionLabel,
+  useGitHubRelease,
+} from '../hooks/useGitHubReleases';
 import { Reveal } from '../components/Reveal';
+import { SpotlightCard } from '../components/SpotlightCard';
 import { NotFoundPage } from './NotFoundPage';
 
 export const ProjectDetailsPage: React.FC = () => {
@@ -29,19 +41,24 @@ export const ProjectDetailsPage: React.FC = () => {
     saveProject,
     deleteProject,
   } = useProjects();
-  const { t, translateCategory, translateStatus, translateLinkType, localizeProject } =
+  const { t, lang, translateCategory, translateStatus, translateLinkType, localizeProject } =
     useLanguage();
 
   const [editOpen, setEditOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [livePreviewOpen, setLivePreviewOpen] = useState(false);
 
   const project = slug ? getProjectBySlug(slug) : undefined;
+  const liveRelease = useGitHubRelease(project?.slug);
+
   if (!project) {
     return <NotFoundPage />;
   }
 
   const localized = localizeProject(project);
+  const displayVersion = liveRelease?.tag ?? project.version;
+  const hasLiveWebApp = Boolean(LIVE_WEB_APPS[project.slug]);
   const index = projects.findIndex((p) => p.slug === project.slug);
   const prevProject = index > 0 ? localizeProject(projects[index - 1]) : null;
   const nextProject =
@@ -49,6 +66,9 @@ export const ProjectDetailsPage: React.FC = () => {
   const isCustomCloud = customProjectSlugs.has(project.slug);
   const isGithubRelease = project.linkType === 'github-release';
   const hasLiveUrl = !project.isPlaceholderUrl && isValidLiveUrl(project.projectUrl);
+  const hasSecondaryUrl =
+    project.secondaryUrl && isValidLiveUrl(project.secondaryUrl);
+  const isAr = lang === 'ar';
 
   const handleSave = async (payload: SaveProjectPayload) => {
     await saveProject({ ...payload, slug: project.slug });
@@ -69,13 +89,11 @@ export const ProjectDetailsPage: React.FC = () => {
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
         <Link
-          to={project.isUpcoming ? '/upcoming' : '/projects'}
+          to="/projects"
           className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors"
         >
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-          <span>
-            {project.isUpcoming ? t.details.backToUpcoming : t.details.backToProjects}
-          </span>
+          <span>{t.details.backToProjects}</span>
         </Link>
 
         {user && (
@@ -83,7 +101,7 @@ export const ProjectDetailsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setEditOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-ink bg-surface border border-hairline hover:border-[#E7381C] rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-ink bg-surface border border-hairline hover:border-accent rounded-lg transition-colors cursor-pointer"
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span>{t.details.editProject}</span>
@@ -129,18 +147,26 @@ export const ProjectDetailsPage: React.FC = () => {
       {/* Header Block */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-12 border-b border-hairline">
         <Reveal immediate variant="up" className="lg:col-span-6 space-y-5">
-          <div className="flex items-center gap-2 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span>{translateCategory(project.category)}</span>
             <span aria-hidden="true">·</span>
             <span
               className={
-                project.status === 'In Development' || project.status === 'Planned'
-                  ? 'text-violet-soft'
+                project.status === 'Live' || project.status === 'Available'
+                  ? 'text-accent-soft font-medium'
                   : ''
               }
             >
               {translateStatus(project.status)}
             </span>
+            {displayVersion && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr" className="font-mono text-ink/85 tabular-nums">
+                  {displayVersion}
+                </span>
+              </>
+            )}
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink">
@@ -159,7 +185,7 @@ export const ProjectDetailsPage: React.FC = () => {
                 href={project.projectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#E7381C] hover:bg-[#C82C13] rounded-lg transition-colors whitespace-nowrap"
+                className="cta-shimmer inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-full transition-[background-color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap"
               >
                 {isGithubRelease ? (
                   <Download className="w-4 h-4 shrink-0" />
@@ -172,11 +198,23 @@ export const ProjectDetailsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openVisitProject(project)}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#E7381C] hover:bg-[#C82C13] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-full transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>{t.projects.visitProject}</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </button>
+            )}
+
+            {hasSecondaryUrl && (
+              <a
+                href={project.secondaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-ink bg-surface border border-hairline hover:border-accent/60 rounded-full transition-colors whitespace-nowrap"
+              >
+                <span>{localized.secondaryLabel || 'Open Web App'}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
             )}
 
             {hasLiveUrl ? (
@@ -192,14 +230,14 @@ export const ProjectDetailsPage: React.FC = () => {
         </Reveal>
 
         <Reveal immediate delay={120} variant="scale" className="lg:col-span-6">
-          <figure className="rounded-2xl overflow-hidden border border-hairline bg-surface">
+          <figure className="rounded-2xl overflow-hidden border border-hairline bg-black">
             <ProjectVisual
               preset={project.visualPreset}
               imageSrc={project.imageSrc}
               alt={localized.name}
               imageFit={project.imageFit}
               bgClass={project.imageBgClass}
-              aspectClass="aspect-[4/3]"
+              aspectClass="aspect-[16/10]"
               hoverScale={false}
             />
             {project.isVisualPreview && (
@@ -210,6 +248,163 @@ export const ProjectDetailsPage: React.FC = () => {
           </figure>
         </Reveal>
       </div>
+
+      {/* Live GitHub Release Direct Downloads (Vesper / HyperClick) */}
+      {liveRelease && (
+        <section className="py-10 border-b border-hairline">
+          <Reveal variant="up">
+            <SpotlightCard className="rounded-2xl">
+              <div className="relative z-10 p-6 sm:p-8 bg-surface border border-hairline rounded-2xl space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 font-mono text-xs text-accent-soft">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>
+                      {liveRelease.isLiveFetched
+                        ? isAr
+                          ? 'محدّث مباشرة من GitHub Releases'
+                          : 'Live from GitHub Releases'
+                        : isAr
+                          ? 'أحدث إصدار رسمي على GitHub'
+                          : 'Latest GitHub Release'}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <h2 className="text-2xl font-bold tracking-tight text-ink">
+                      {isAr ? `الإصدار ${liveRelease.tag}` : `Release ${liveRelease.tag}`}
+                    </h2>
+                    <span className="font-mono text-xs text-muted tabular-nums">
+                      {formatShortDate(liveRelease.publishedAt, lang)} ·{' '}
+                      {liveRelease.totalDownloads}{' '}
+                      {isAr
+                        ? 'تحميلات'
+                        : liveRelease.totalDownloads === 1
+                          ? 'download'
+                          : 'downloads'}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+                  <a
+                    href={liveRelease.issuesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-muted hover:text-ink transition-colors"
+                  >
+                    <span>{isAr ? 'الإبلاغ عن مشكلة' : 'Report Issue'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                  </a>
+                  <a
+                    href={liveRelease.releasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-accent-soft hover:text-ink transition-colors"
+                  >
+                    <span>{isAr ? 'كل الإصدارات' : 'All releases'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {liveRelease.assets.map((asset, idx) => {
+                  const ext = getAssetExtensionLabel(asset.name);
+                  const size = formatBytes(asset.size);
+                  const isPrimary = idx === 0;
+                  return (
+                    <a
+                      key={asset.name}
+                      href={asset.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border transition-colors ${
+                        isPrimary
+                          ? 'bg-accent hover:bg-accent-hover border-accent text-white'
+                          : 'bg-obsidian hover:bg-surface-elevated border-hairline text-ink'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <Download className="w-4 h-4 shrink-0" />
+                        <div className="min-w-0">
+                          <p dir="ltr" className="text-sm font-medium truncate">
+                            {asset.name}
+                          </p>
+                          <p
+                            className={`font-mono text-[11px] tabular-nums ${
+                              isPrimary ? 'text-white/80' : 'text-muted'
+                            }`}
+                          >
+                            {size} · {ext.toUpperCase()} · {asset.downloadCount}{' '}
+                            {isAr ? 'تحميل' : 'dl'}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 opacity-80 rtl:-scale-x-100" />
+                    </a>
+                  );
+                })}
+              </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </section>
+      )}
+
+      {/* Optional Embedded Live Web App */}
+      {hasLiveWebApp && (
+        <section className="py-12 border-b border-hairline space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">
+                {isAr ? 'التجربة المباشرة' : 'Try Live App'}
+              </h2>
+              <p className="text-sm text-muted mt-1">
+                {isAr
+                  ? `متصل مباشرة بـ ${LIVE_WEB_APPS[project.slug].hostLabel}`
+                  : `Connected directly to ${LIVE_WEB_APPS[project.slug].hostLabel}`}
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setLivePreviewOpen((v) => !v)}
+                className={`inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-full border transition-colors cursor-pointer whitespace-nowrap ${
+                  livePreviewOpen
+                    ? 'bg-surface border-hairline text-ink hover:bg-surface-elevated'
+                    : 'bg-accent hover:bg-accent-hover border-accent text-white'
+                }`}
+              >
+                {livePreviewOpen ? (
+                  <>
+                    <X className="w-3.5 h-3.5" />
+                    <span>{isAr ? 'إغلاق المعاينة' : 'Close Preview'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" />
+                    <span>{isAr ? 'تشغيل التطبيق هنا' : 'Launch Live Preview'}</span>
+                  </>
+                )}
+              </button>
+              <a
+                href={LIVE_WEB_APPS[project.slug].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-ink bg-surface border border-hairline hover:border-accent/60 rounded-full transition-colors whitespace-nowrap"
+              >
+                <span>{isAr ? 'فتح بنافذة كاملة' : 'Open Fullscreen'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+              </a>
+            </div>
+          </div>
+
+          {livePreviewOpen && (
+            <div className="stage-enter h-[640px] rounded-2xl overflow-hidden border border-hairline bg-black shadow-2xl">
+              <LiveProductPreview slug={project.slug} />
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Features & Technologies */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-14 border-b border-hairline">
@@ -224,7 +419,7 @@ export const ProjectDetailsPage: React.FC = () => {
               <li key={`${idx}-${feat}`}>
                 <Reveal variant="up" delay={idx * 55}>
                   <div className="flex items-start gap-3 p-4 bg-surface border border-hairline rounded-xl text-sm text-ink">
-                    <Check className="w-4 h-4 text-violet-soft mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-accent-soft mt-0.5 shrink-0" />
                     <span className="leading-relaxed">{feat}</span>
                   </div>
                 </Reveal>
@@ -268,12 +463,12 @@ export const ProjectDetailsPage: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
-                className="block font-mono text-xs text-violet-soft hover:text-ink underline-offset-4 hover:underline break-all text-left"
+                className="block font-mono text-xs text-accent-soft hover:text-ink underline-offset-4 hover:underline break-all text-left"
               >
                 {project.projectUrl}
               </a>
             ) : (
-              <p dir="ltr" className="font-mono text-xs text-violet-soft break-all text-left">
+              <p dir="ltr" className="font-mono text-xs text-accent-soft break-all text-left">
                 {project.projectUrl}
               </p>
             )}
@@ -298,7 +493,13 @@ export const ProjectDetailsPage: React.FC = () => {
               {project.isVisualPreview ? t.details.screenshotsTitle : t.details.galleryTitle}
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            className={
+              localized.screenshots.length === 1
+                ? 'grid grid-cols-1 max-w-5xl'
+                : 'grid grid-cols-1 md:grid-cols-2 gap-6'
+            }
+          >
             {localized.screenshots.map((shot, idx) => (
               <Reveal key={shot.id} variant="scale" delay={idx * 90}>
                 <figure className="bg-surface border border-hairline rounded-2xl overflow-hidden">
@@ -308,7 +509,9 @@ export const ProjectDetailsPage: React.FC = () => {
                     alt={shot.caption}
                     imageFit={shot.imageFit}
                     bgClass={shot.imageBgClass}
-                    aspectClass="aspect-[4/3]"
+                    aspectClass={
+                      shot.imageFit === 'contain' ? 'aspect-[16/10] sm:aspect-[16/9]' : 'aspect-[16/10]'
+                    }
                     hoverScale={false}
                   />
                   <figcaption className="px-5 py-3 text-xs text-muted border-t border-hairline">
@@ -329,7 +532,7 @@ export const ProjectDetailsPage: React.FC = () => {
         {prevProject ? (
           <Link
             to={`/projects/${prevProject.slug}`}
-            className="flex items-center gap-3 p-4 bg-surface border border-hairline hover:border-[#E7381C]/60 rounded-xl transition-colors"
+            className="flex items-center gap-3 p-4 bg-surface border border-hairline hover:border-accent/60 rounded-xl transition-colors"
           >
             <ArrowLeft className="w-4 h-4 text-muted rtl:rotate-180" />
             <div>
@@ -344,7 +547,7 @@ export const ProjectDetailsPage: React.FC = () => {
         {nextProject && (
           <Link
             to={`/projects/${nextProject.slug}`}
-            className="flex items-center justify-end gap-3 p-4 bg-surface border border-hairline hover:border-[#E7381C]/60 rounded-xl transition-colors text-end"
+            className="flex items-center justify-end gap-3 p-4 bg-surface border border-hairline hover:border-accent/60 rounded-xl transition-colors text-end"
           >
             <div>
               <p className="text-xs text-muted">{t.details.next}</p>

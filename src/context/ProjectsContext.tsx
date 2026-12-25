@@ -178,8 +178,11 @@ export const ProjectsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const projects = useMemo(() => {
     const merged = new Map<string, DiynoskProject>();
     INITIAL_PROJECTS.forEach((p) => merged.set(p.slug, p));
-    // Cloud entries override matching slug or append newly added projects
-    cloudProjects.forEach((p) => merged.set(p.slug, p));
+    // Cloud entries override matching slug or append newly added official projects
+    cloudProjects.forEach((p) => {
+      if (p.isUpcoming || p.slug.startsWith('upcoming-slot-')) return;
+      merged.set(p.slug, p);
+    });
     return Array.from(merged.values());
   }, [cloudProjects]);
 

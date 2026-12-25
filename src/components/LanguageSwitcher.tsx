@@ -41,9 +41,9 @@ export const LanguageSwitcher: React.FC = () => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t.nav.switchLanguage}
-        className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-surface border text-xs font-medium transition-all duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7381C] ${
+        className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-surface border text-xs font-medium transition-all duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
           open
-            ? 'border-violet-accent text-ink bg-surface-elevated'
+            ? 'border-accent text-ink bg-surface-elevated'
             : 'border-hairline text-ink/90 hover:border-hairline-strong hover:bg-surface-elevated'
         }`}
       >
@@ -78,7 +78,7 @@ export const LanguageSwitcher: React.FC = () => {
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-sm transition-colors cursor-pointer ${
                   active
-                    ? 'bg-surface-elevated text-violet-soft font-medium'
+                    ? 'bg-surface-elevated text-accent-soft font-medium'
                     : 'text-ink/85 hover:bg-surface-elevated hover:text-ink'
                 }`}
               >
@@ -91,7 +91,7 @@ export const LanguageSwitcher: React.FC = () => {
                   </span>
                   <span>{option.nativeLabel}</span>
                 </span>
-                {active && <Check className="w-3.5 h-3.5 text-violet-soft shrink-0" />}
+                {active && <Check className="w-3.5 h-3.5 text-accent-soft shrink-0" />}
               </button>
             );
           })}

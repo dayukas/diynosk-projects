@@ -26,7 +26,7 @@ export const Reveal: React.FC<RevealProps> = ({
   duration = 650,
   className = '',
   immediate = false,
-  threshold = 0.12,
+  threshold = 0.06,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState<boolean>(() => prefersReducedMotion());
@@ -61,7 +61,7 @@ export const Reveal: React.FC<RevealProps> = ({
       },
       {
         threshold,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -10px 0px',
       }
     );
 

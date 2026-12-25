@@ -34,7 +34,7 @@ export const PlaceholderUrlNotice: React.FC = () => {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <Link2 className="w-5 h-5 text-violet-soft" />
+            <Link2 className="w-5 h-5 text-accent-soft" />
             <h2 id="placeholder-url-title" className="text-lg font-semibold text-ink">
               {t.placeholderModal.title}
             </h2>
@@ -57,7 +57,7 @@ export const PlaceholderUrlNotice: React.FC = () => {
 
         <div
           dir="ltr"
-          className="px-3.5 py-2.5 bg-obsidian border border-hairline rounded-lg font-mono text-xs text-violet-soft break-all text-left"
+          className="px-3.5 py-2.5 bg-obsidian border border-hairline rounded-lg font-mono text-xs text-accent-soft break-all text-left"
         >
           {placeholderProjectModal.projectUrl}
         </div>
@@ -85,7 +85,7 @@ export const PlaceholderUrlNotice: React.FC = () => {
           <button
             type="button"
             onClick={closePlaceholderModal}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#E7381C] hover:bg-[#C82C13] rounded-lg transition-colors cursor-pointer"
+            className="px-5 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-full transition-colors cursor-pointer"
           >
             {t.placeholderModal.closeButton}
           </button>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './i18n/LanguageContext';
@@ -10,17 +10,29 @@ import { PlaceholderUrlNotice } from './components/PlaceholderUrlNotice';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailsPage } from './pages/ProjectDetailsPage';
-import { UpcomingPage } from './pages/UpcomingPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-const ScrollToTop: React.FC = () => {
+const AnimatedRoutes: React.FC = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
-  return null;
+
+  return (
+    <div key={pathname} className="page-enter">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectDetailsPage />} />
+        <Route path="/upcoming" element={<Navigate to="/projects" replace />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
+  );
 };
 
 export default function App() {
@@ -30,19 +42,10 @@ export default function App() {
         <LanguageProvider>
           <ProjectsProvider>
             <BrowserRouter>
-              <ScrollToTop />
               <div className="min-h-screen flex flex-col bg-obsidian text-ink transition-colors duration-200">
                 <SiteHeader />
                 <main className="flex-1">
-                  <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/projects" element={<ProjectsPage />} />
-                    <Route path="/projects/:slug" element={<ProjectDetailsPage />} />
-                    <Route path="/upcoming" element={<UpcomingPage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
+                  <AnimatedRoutes />
                 </main>
                 <SiteFooter />
                 <PlaceholderUrlNotice />

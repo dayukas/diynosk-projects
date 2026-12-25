@@ -1,52 +1,73 @@
 /**
- * Centralized editable configuration for DIYNOSK OFFICIAL.
- * Replace placeholder strings with your real contact details and social profiles.
+ * Centralized real configuration for DIYNOSK OFFICIAL.
+ * All links below point to live verified team destinations.
  */
 
 export interface SocialLinkConfig {
   id: string;
   label: string;
   handle: string;
-  /** Leave empty or keep placeholder flag true until you supply your real URL. */
   url: string;
-  isPlaceholder: boolean;
+  description: {
+    en: string;
+    ar: string;
+  };
+}
+
+export interface TeamMemberConfig {
+  name: string;
+  role: {
+    en: string;
+    ar: string;
+  };
+  profileUrl?: string;
 }
 
 export const SITE_CONFIG = {
   brandName: 'DIYNOSK OFFICIAL',
   shortName: 'Diynosk',
   tagline: 'Digital products, software platforms, and focused tools built by the Diynosk team.',
-  heroImage: '/src/assets/images/diynosk_hero_abstract_1798145435935.jpg',
-  contactEmail: 'REPLACE_WITH_CONTACT_EMAIL',
-  contactEmailIsPlaceholder: true,
-  socialLinks: [
+  discordInviteUrl: 'https://discord.gg/bBpy6SRFHu',
+  discordHandle: 'discord.gg/bBpy6SRFHu',
+  githubUrl: 'https://github.com/dayukas',
+  githubHandle: 'github.com/dayukas',
+  team: [
     {
-      id: 'github',
-      label: 'GitHub',
-      handle: 'Add your GitHub profile',
-      url: 'REPLACE_WITH_GITHUB_URL',
-      isPlaceholder: true,
+      name: 'DS_yukas',
+      role: {
+        en: 'Creator & Lead Developer',
+        ar: 'المؤسس والمطوّر الرئيسي',
+      },
+      profileUrl: 'https://github.com/dayukas',
     },
+    {
+      name: 'kagami',
+      role: {
+        en: 'Co-Creator & Platform Team',
+        ar: 'شريك التطوير وفريق المنصة',
+      },
+    },
+  ] as TeamMemberConfig[],
+  socialLinks: [
     {
       id: 'discord',
       label: 'Discord',
-      handle: 'Add your Discord invite',
-      url: 'REPLACE_WITH_DISCORD_URL',
-      isPlaceholder: true,
+      handle: 'discord.gg/bBpy6SRFHu',
+      url: 'https://discord.gg/bBpy6SRFHu',
+      description: {
+        en: 'Join the community for support, feature requests, release news, and direct chat with the team.',
+        ar: 'انضم للمجتمع للدعم الفني وطلب المميزات وأخبار الإصدارات والتواصل المباشر مع الفريق.',
+      },
     },
     {
-      id: 'x',
-      label: 'X / Twitter',
-      handle: 'Add your X handle',
-      url: 'REPLACE_WITH_X_URL',
-      isPlaceholder: true,
-    },
-    {
-      id: 'youtube',
-      label: 'YouTube',
-      handle: 'Add your YouTube channel',
-      url: 'REPLACE_WITH_YOUTUBE_URL',
-      isPlaceholder: true,
+      id: 'github',
+      label: 'GitHub',
+      handle: '@dayukas',
+      url: 'https://github.com/dayukas',
+      description: {
+        en: 'Browse official desktop releases, download signed installers, and report bugs for Vesper and HyperClick.',
+        ar: 'تصفّح إصدارات سطح المكتب الرسمية وحمّل المثبّتات وأبلغ عن المشاكل لتطبيقي Vesper وHyperClick.',
+      },
     },
   ] as SocialLinkConfig[],
 };

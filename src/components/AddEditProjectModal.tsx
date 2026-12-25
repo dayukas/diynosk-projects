@@ -197,7 +197,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.formModal.namePlaceholder}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
             </div>
 
@@ -209,7 +209,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 id="p-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProjectCategory)}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               >
                 {PROJECT_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -227,7 +227,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 id="p-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               >
                 {PROJECT_STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -243,7 +243,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                   type="checkbox"
                   checked={isUpcoming}
                   onChange={(e) => setIsUpcoming(e.target.checked)}
-                  className="accent-[#E7381C]"
+                  className="accent-[#D01840]"
                 />
                 <span>{t.formModal.upcomingCheckbox}</span>
               </label>
@@ -252,7 +252,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                   type="checkbox"
                   checked={featured}
                   onChange={(e) => setFeatured(e.target.checked)}
-                  className="accent-[#E7381C]"
+                  className="accent-[#D01840]"
                 />
                 <span>{t.formModal.featuredCheckbox}</span>
               </label>
@@ -270,7 +270,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 value={shortDescription}
                 onChange={(e) => setShortDescription(e.target.value)}
                 placeholder={t.formModal.shortDescPlaceholder}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
             </div>
 
@@ -285,7 +285,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 value={overview}
                 onChange={(e) => setOverview(e.target.value)}
                 placeholder={t.formModal.overviewPlaceholder}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t.formModal.fullDescPlaceholder}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
             </div>
 
@@ -321,7 +321,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                   }
                 }}
                 placeholder="https://your-project-domain.com"
-                className="w-full px-3.5 py-2.5 text-sm font-mono bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C] text-left"
+                className="w-full px-3.5 py-2.5 text-sm font-mono bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent text-left"
               />
             </div>
 
@@ -333,7 +333,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 id="p-link-type"
                 value={linkType}
                 onChange={(e) => setLinkType(e.target.value as ProjectLinkType)}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               >
                 <option value="website">{t.linkTypes.website}</option>
                 <option value="github-release">{t.linkTypes['github-release']}</option>
@@ -350,7 +350,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 value={ctaLabel}
                 onChange={(e) => setCtaLabel(e.target.value)}
                 placeholder={t.formModal.ctaPlaceholder}
-                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
               />
             </div>
           </div>
@@ -373,7 +373,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                     }}
                     className={`overflow-hidden rounded-lg border text-start transition-colors cursor-pointer ${
                       selected
-                        ? 'border-[#E7381C] ring-1 ring-[#E7381C]'
+                        ? 'border-accent ring-1 ring-accent'
                         : 'border-hairline hover:border-hairline-strong'
                     }`}
                   >
@@ -399,7 +399,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setFeatures((prev) => [...prev, ''])}
-                  className="inline-flex items-center gap-1 text-xs text-violet-soft hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-accent-soft hover:text-ink cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{t.formModal.addFeature}</span>
@@ -416,7 +416,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                     setFeatures(next);
                   }}
                   placeholder={`${t.formModal.featurePlaceholder} ${idx + 1}`}
-                  className="flex-1 px-3 py-2 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                  className="flex-1 px-3 py-2 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
                 />
                 {features.length > 1 && (
                   <button
@@ -439,7 +439,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setTechnologies((prev) => [...prev, ''])}
-                  className="inline-flex items-center gap-1 text-xs text-violet-soft hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-accent-soft hover:text-ink cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{t.formModal.addTech}</span>
@@ -459,7 +459,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                     setTechnologies(next);
                   }}
                   placeholder={`${t.formModal.techPlaceholder} ${idx + 1}`}
-                  className="flex-1 px-3 py-2 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-[#E7381C]"
+                  className="flex-1 px-3 py-2 text-sm bg-obsidian border border-hairline rounded-lg text-ink focus:outline-none focus:border-accent"
                 />
                 <button
                   type="button"
@@ -484,7 +484,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 text-sm font-medium text-white bg-[#E7381C] hover:bg-[#C82C13] disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
+              className="px-5 py-2 text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-60 rounded-full transition-colors cursor-pointer"
             >
               {saving
                 ? t.formModal.saving

@@ -15,6 +15,7 @@ export interface LocalizedProjectText {
   features: string[];
   technologies: string[];
   ctaLabel: string;
+  secondaryLabel?: string;
   screenshotCaptions: Record<string, string>;
 }
 
@@ -44,6 +45,7 @@ export interface TranslationDictionary {
   footer: {
     navigation: string;
     ourProjects: string;
+    productsHeading: string;
     team: string;
     emailPlaceholder: string;
     teamSignIn: string;
@@ -51,10 +53,20 @@ export interface TranslationDictionary {
   };
   home: {
     heroHeadline: string;
+    heroHeadlineLead: string;
+    heroHeadlineAccent: string;
     heroDescription: string;
     exploreCta: string;
     upcomingCta: string;
     heroImageAlt: string;
+    heroDockLabel: string;
+    stageAppLabel: string;
+    stageBrandLabel: string;
+    stageViewDetails: string;
+    stageSwapHint: string;
+    stagePauseAria: string;
+    stagePlayAria: string;
+    ecosystemStrip: { value: string; label: string }[];
     featuredTitle: string;
     featuredSubtitle: string;
     viewAllProjects: string;
@@ -259,19 +271,34 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     footer: {
       navigation: 'Navigation',
       ourProjects: 'Our Projects',
+      productsHeading: 'Official Products',
       team: 'Team',
-      emailPlaceholder: 'Email link editable in siteConfig.ts',
+      emailPlaceholder: 'discord.gg/bBpy6SRFHu',
       teamSignIn: 'Team Sign In',
       signOut: 'Sign Out',
     },
     home: {
-      heroHeadline: 'Independent products. One unified ecosystem.',
+      heroHeadline: 'Apps, platforms & AI. Built by Diynosk.',
+      heroHeadlineLead: 'Apps, platforms & AI.',
+      heroHeadlineAccent: 'Built by Diynosk.',
       heroDescription:
-        'DIYNOSK OFFICIAL is an independent technology and digital products team building applications, AI-powered experiences, entertainment platforms, and desktop software.',
-      exploreCta: 'Explore Our Projects',
-      upcomingCta: 'Upcoming Releases',
-      heroImageAlt:
-        'Illustrative dark obsidian architectural visual representing the Diynosk ecosystem',
+        'Independent software for music, automation, streaming, and AI—fast, ad-free, and built to last.',
+      exploreCta: 'Explore Projects',
+      upcomingCta: 'Upcoming',
+      heroImageAlt: 'Diynosk interactive product showcase',
+      heroDockLabel: 'Official Products',
+      stageAppLabel: 'Live UI',
+      stageBrandLabel: 'Cover',
+      stageViewDetails: 'View Details',
+      stageSwapHint: 'Click to swap view',
+      stagePauseAria: 'Pause showcase rotation',
+      stagePlayAria: 'Resume showcase rotation',
+      ecosystemStrip: [
+        { value: '5', label: 'Official Products' },
+        { value: '4 Live Web Apps', label: 'Embedded & Ready to Try' },
+        { value: 'Ad-Free', label: 'Streaming Platforms' },
+        { value: 'v0.1.9 · v0.8.4', label: 'GitHub Releases' },
+      ],
       featuredTitle: 'Featured Products',
       featuredSubtitle:
         'Independent releases across music, AI-powered assistance, and entertainment—brought together under Diynosk.',
@@ -283,7 +310,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'From intelligent AI-powered experiences to lightweight desktop applications and entertainment platforms, every project represents a different part of our vision: making technology more accessible, useful, and enjoyable.',
       learnMoreAbout: 'Learn more about Diynosk',
       upcomingTitle: 'Upcoming Projects',
-      upcomingSubtitle: 'Editable slots reserved for future Diynosk releases.',
+      upcomingSubtitle: 'Future Diynosk releases currently in development and planning.',
       exploreUpcoming: 'Explore upcoming',
     },
     projects: {
@@ -328,7 +355,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       directLinkNotePrefix: 'Replace this placeholder inside',
       directLinkNoteSuffix: 'or edit this project once signed in.',
       screenshotsTitle: 'Visual Previews',
-      galleryTitle: 'Screenshots & Brand Assets',
+      galleryTitle: 'App Screenshots',
       previous: 'Previous',
       next: 'Next',
       adjacentLabel: 'Adjacent projects',
@@ -384,10 +411,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       kicker: 'Contact',
       title: 'Connect with Diynosk',
       subtitlePrefix:
-        'Questions about a Diynosk product, collaborations, or upcoming releases? Update your real email and social links in',
+        'Questions about a Diynosk product, collaborations, or upcoming releases? Connect with the team through our official channels below.',
       directEmail: 'Direct Email',
-      emailEditableNote: 'Editable placeholder until you provide your official inbox.',
-      placeholderBadge: 'Placeholder',
+      emailEditableNote: 'Official contact inbox will appear here once published.',
+      placeholderBadge: 'Pending',
       openLink: 'Open',
       formTitle: 'Send an Inquiry',
       nameLabel: 'Name',
@@ -406,10 +433,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       sentBodySuffix: 'to receive submissions directly.',
       sendAnother: 'Send Another Draft',
       socials: {
-        github: { label: 'GitHub', handle: 'Add your GitHub profile' },
-        discord: { label: 'Discord', handle: 'Add your Discord invite' },
-        x: { label: 'X / Twitter', handle: 'Add your X handle' },
-        youtube: { label: 'YouTube', handle: 'Add your YouTube channel' },
+        github: { label: 'GitHub', handle: '@dayukas' },
+        discord: { label: 'Discord', handle: 'discord.gg/bBpy6SRFHu' },
       },
     },
     notFound: {
@@ -531,18 +556,34 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     footer: {
       navigation: 'التنقل',
       ourProjects: 'مشاريعنا',
+      productsHeading: 'المنتجات الرسمية',
       team: 'الفريق',
-      emailPlaceholder: 'يمكن تعديل البريد في siteConfig.ts',
+      emailPlaceholder: 'discord.gg/bBpy6SRFHu',
       teamSignIn: 'دخول الفريق',
       signOut: 'تسجيل الخروج',
     },
     home: {
-      heroHeadline: 'منتجات مستقلة. منظومة واحدة موحّدة.',
+      heroHeadline: 'تطبيقات ومنصات وذكاء اصطناعي. من تطوير ديينوسك.',
+      heroHeadlineLead: 'تطبيقات ومنصات وذكاء اصطناعي.',
+      heroHeadlineAccent: 'من تطوير ديينوسك.',
       heroDescription:
-        'DIYNOSK OFFICIAL فريق مستقل للتكنولوجيا والمنتجات الرقمية يطوّر التطبيقات وتجارب الذكاء الاصطناعي ومنصات الترفيه وبرامج سطح المكتب.',
-      exploreCta: 'استكشف مشاريعنا',
-      upcomingCta: 'الإصدارات القادمة',
-      heroImageAlt: 'تصميم بصري داكن توضيحي يعبّر عن منظومة ديينوسك الرسمية',
+        'برمجيات مستقلة للموسيقى والأتمتة والبث والذكاء الاصطناعي — سريعة وخالية من الإعلانات.',
+      exploreCta: 'استكشف المشاريع',
+      upcomingCta: 'القادمة',
+      heroImageAlt: 'عرض تفاعلي لمنتجات ديينوسك الرسمية',
+      heroDockLabel: 'المنتجات الرسمية',
+      stageAppLabel: 'الواجهة',
+      stageBrandLabel: 'الغلاف',
+      stageViewDetails: 'عرض التفاصيل',
+      stageSwapHint: 'اضغط للتبديل',
+      stagePauseAria: 'إيقاف التبديل التلقائي',
+      stagePlayAria: 'تشغيل التبديل التلقائي',
+      ecosystemStrip: [
+        { value: '5', label: 'منتجات رسمية' },
+        { value: '4 تطبيقات ويب', label: 'مباشرة وقابلة للتجربة الآن' },
+        { value: 'بدون إعلانات', label: 'تجربة بث مريحة' },
+        { value: 'v0.1.9 · v0.8.4', label: 'إصدارات GitHub' },
+      ],
       featuredTitle: 'المنتجات المميزة',
       featuredSubtitle:
         'إصدارات مستقلة في الموسيقى والمساعدة بالذكاء الاصطناعي والترفيه ضمن منظومة ديينوسك.',
@@ -554,7 +595,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'من تجارب الذكاء الاصطناعي إلى تطبيقات سطح المكتب الخفيفة ومنصات الترفيه، يمثّل كل مشروع جزءاً من رؤيتنا في جعل التكنولوجيا أكثر سهولة وفائدة ومتعة.',
       learnMoreAbout: 'اعرف المزيد عن ديينوسك',
       upcomingTitle: 'المشاريع القادمة',
-      upcomingSubtitle: 'خانات قابلة للتعديل مخصّصة لإصدارات ديينوسك المستقبلية.',
+      upcomingSubtitle: 'إصدارات مستقبلية من ديينوسك قيد التطوير والتخطيط.',
       exploreUpcoming: 'استعراض المشاريع القادمة',
     },
     projects: {
@@ -599,7 +640,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       directLinkNotePrefix: 'استبدل هذا الرابط المؤقت داخل',
       directLinkNoteSuffix: 'أو عدّل المشروع بعد تسجيل الدخول.',
       screenshotsTitle: 'المعاينات البصرية',
-      galleryTitle: 'اللقطات والهوية الرسمية',
+      galleryTitle: 'لقطات التطبيق',
       previous: 'السابق',
       next: 'التالي',
       adjacentLabel: 'المشاريع المجاورة',
@@ -655,10 +696,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       kicker: 'تواصل معنا',
       title: 'ابقَ على تواصل مع ديينوسك',
       subtitlePrefix:
-        'هل لديك استفسار حول أحد منتجات ديينوسك أو التعاون أو الإصدارات القادمة؟ حدّث بريدك وروابط التواصل الفعلية في',
+        'هل لديك استفسار حول أحد منتجات ديينوسك أو التعاون أو الإصدارات القادمة؟ تواصل معنا عبر القنوات الرسمية أدناه.',
       directEmail: 'البريد المباشر',
-      emailEditableNote: 'قيمة مؤقتة قابلة للتعديل حتى تزوّدنا بالبريد الرسمي.',
-      placeholderBadge: 'رابط مؤقت',
+      emailEditableNote: 'سيظهر البريد الرسمي هنا فور إتاحته.',
+      placeholderBadge: 'قريباً',
       openLink: 'فتح',
       formTitle: 'أرسل رسالة',
       nameLabel: 'الاسم',
@@ -677,10 +718,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       sentBodySuffix: 'لاستلام الرسائل مباشرة.',
       sendAnother: 'إعداد رسالة أخرى',
       socials: {
-        github: { label: 'GitHub', handle: 'أضف رابط حساب GitHub' },
-        discord: { label: 'Discord', handle: 'أضف رابط دعوة Discord' },
-        x: { label: 'X / تويتر', handle: 'أضف حساب X الخاص بك' },
-        youtube: { label: 'YouTube', handle: 'أضف رابط قناة YouTube' },
+        github: { label: 'GitHub', handle: '@dayukas' },
+        discord: { label: 'Discord', handle: 'discord.gg/bBpy6SRFHu' },
       },
     },
     notFound: {
@@ -781,142 +820,111 @@ export const ARABIC_PROJECT_TRANSLATIONS: Record<string, LocalizedProjectText> =
   vesper: {
     name: 'Vesper',
     shortDescription:
-      'تطبيق موسيقى خفيف مبني بلغة Rust يركّز على السرعة والكفاءة وسلاسة الأداء.',
+      'مشغّل موسيقى داكن للويب وسطح مكتب Windows مع كلمات متزامنة ومعادل صوت ووضع عدم الاتصال واستيراد القوائم.',
     overview:
-      'يقدّم Vesper تجربة استماع سريعة الاستجابة مع استهلاك منخفض للموارد بفضل بنيته المعتمدة على Rust.',
+      'صُمّم للسرعة واستهلاك منخفض للموارد، ويجمع Vesper بين تطبيق سطح مكتب خفيف وتجربة ويب متكاملة مع قوائم Discover Weekly والكلمات المتزامنة والتحديثات التلقائية الموقّعة.',
     description:
-      'Vesper هو تطبيق موسيقى خفيف الوزن مبني بلغة Rust، يركّز على السرعة والكفاءة وسلاسة الأداء. تساعد بنيته المدعومة بلغة Rust على تقديم تجربة سريعة الاستجابة مع الحفاظ على خفة استخدام الموارد.',
+      'Vesper هو مشغّل موسيقى داكن متاح على الويب وكتطبيق Windows x64 مبني بـ Tauri v2 وRust. أنشئ قوائم التشغيل أو استوردها من Spotify وCSV، واستمع بدون اتصال، وتابع كلمات الأغاني المتزامنة واضبط الصوت بالمعادل المدمج وشارك الاستماع مع الأصدقاء.',
     features: [
-      'مبني بلغة Rust.',
-      'بنية خفيفة الوزن.',
-      'أداء سريع وسريع الاستجابة.',
-      'تجربة استخدام سلسة.',
+      'مشغّل ويب ومثبّتات Windows x64 (.exe / .msi).',
+      'استيراد قوائم Spotify وCSV مع قوائم Discover Weekly.',
+      'كلمات متزامنة، معادل صوت، قائمة انتظار، ومشغّل مصغّر.',
+      'وضع عدم الاتصال والاستماع المشترك مع الأصدقاء.',
+      'تحديثات تلقائية موقّعة عبر GitHub Releases.',
     ],
-    technologies: ['Rust'],
+    technologies: ['TypeScript', 'Tauri v2', 'Rust'],
     ctaLabel: 'تحميل Vesper',
+    secondaryLabel: 'فتح نسخة الويب',
     screenshotCaptions: {
-      'vesper-preview-1': 'مشغّل الموسيقى Vesper — واجهة كلمات الأغاني المتزامنة',
-      'vesper-preview-2': 'عمل فني رسمي من مستودع Vesper',
+      'vesper-shot-home': 'الصفحة الرئيسية ومكتبة Vesper مع قوائم Discover Weekly',
+      'vesper-shot-lyrics': 'واجهة الكلمات المتزامنة بملء الشاشة في Vesper',
     },
   },
   hyperclick: {
     name: 'HyperClick',
     shortDescription:
-      'برنامج AutoClicker عالي السرعة مصمّم للنقر التلقائي السريع والدقيق مع سرعة وفواصل زمنية قابلة للتخصيص.',
+      'برنامج نقر تلقائي سريع لسطح مكتب Windows مبني بلغة Rust مع سرعة تصل إلى 3,000 CPS واختصارات مخصّصة وحماية تلقائية.',
     overview:
-      'يتيح HyperClick لمستخدمي سطح المكتب تخصيص سرعة النقر وضبط الفواصل الزمنية وفق احتياجاتهم الخاصة.',
+      'مبني بلغة Rust للدقة والاستجابة الفورية، يتيح لك HyperClick ربط أي مفتاح أو زر جانبي للفأرة، والتبديل بين وضعي Hold وToggle، وضبط عشوائية التوقيت، والنقر داخل النوافذ الخلفية.',
     description:
-      'HyperClick هو برنامج نقر تلقائي (AutoClicker) عالي السرعة مصمّم للنقر الآلي السريع والدقيق. يتيح للمستخدمين تخصيص سرعة النقر وتهيئة الفواصل الزمنية للنقر بما يناسب احتياجاتهم.',
+      'HyperClick هو برنامج نقر تلقائي أصلي لنظام Windows مكتوب بلغة Rust. اضبط سرعة النقر حتى 3,000 CPS مع محاكاة توقيت بشري طبيعي ومدة ضغط الزر، مع إيقاف آمن بمفتاح Esc أو الزاوية العلوية، ووضعيات Cursor وFixed وMulti، وثيمات Frosted وNormal مع تصغير لشريط المهام.',
     features: [
-      'نقر تلقائي عالي السرعة.',
-      'سرعة نقر قابلة للتخصيص.',
-      'فواصل زمنية قابلة للتهيئة.',
-      'إعدادات أتمتة مرنة.',
-      'برنامج لسطح المكتب.',
+      'نسخة Windows x64 أصلية بصيغة .exe و.zip.',
+      'ملفات سرعة نقر قابلة للتخصيص حتى 3,000 CPS.',
+      'ربط أي مفتاح أو زر جانبي مع وضعي Hold وToggle.',
+      'إيقاف بمفتاح Esc وحماية الزاوية العلوية وصوت نقر اختياري.',
+      'مواقع Cursor وFixed وMulti مع دعم النقر في الخلفية.',
+      'مظهر Frosted وNormal داكن مع التصغير إلى شريط النظام.',
     ],
-    technologies: [],
+    technologies: ['Rust'],
     ctaLabel: 'تحميل HyperClick',
     screenshotCaptions: {
-      'hyperclick-preview-1': 'واجهة تطبيق سطح المكتب HyperClick v0.8.4',
+      'hyperclick-shot-app': 'الواجهة الكاملة لتطبيق HyperClick v0.8.4 على Windows',
     },
   },
   animds: {
     name: 'Animds',
     shortDescription:
-      'منصة مخصّصة لاكتشاف وبث الأنمي بدون إعلانات مع تجربة تصفح نظيفة ومنظمة.',
+      'منصة عربية خالية من الإعلانات لمشاهدة واكتشاف الأنمي المترجم مع جدول العرض الأسبوعي والمفضلة ومتابعة تقدم الحلقات.',
     overview:
-      'يوفّر Animds لعشاق الأنمي وجهة واحدة منظمة لاستكشاف العناوين والحلقات من خلال واجهة نظيفة وسهلة الاستخدام.',
+      'بُنيت لعشّاق الأنمي بواجهة عربية داكنة وأنيقة، وتجمع Animds أحدث الحلقات والأعمال الرائجة وأفلام الأنمي والجدول الأسبوعي في وجهة واحدة سريعة.',
     description:
-      'Animds هي منصة مخصّصة لاكتشاف وبث الأنمي صُمّمت لعشاق الأنمي. توفّر وجهة منظمة لاستكشاف أعمال وحلقات الأنمي عبر واجهة واضحة وسهلة الوصول.',
+      'Animds هي منصة عربية مخصّصة لمشاهدة واكتشاف الأنمي المترجم. تصفّح المكتبة الكاملة وأفلام الأنمي، وتابع جدول العرض الأسبوعي وأحدث الحلقات، واحفظ المفضلة وتابع تقدمك، مع إمكانية تحميل التطبيق وتصفّح نظيف بالكامل بدون إعلانات.',
     features: [
-      'منصة مخصّصة للأنمي.',
-      'اكتشاف الأنمي والحلقات.',
-      'تجربة تصفح منظمة.',
-      'تجربة خالية من الإعلانات.',
+      'واجهة عربية RTL مصمّمة خصيصاً للأنمي المترجم.',
+      'تحديثات أحدث الحلقات وقسم الأعمال الرائجة.',
+      'مكتبة كاملة وأفلام أنمي وجدول عرض أسبوعي.',
+      'قائمة المفضلة ومتابعة تقدم الحلقات.',
+      'دعم تثبيت التطبيق وتجربة خالية من الإعلانات.',
     ],
     technologies: [],
     ctaLabel: 'زيارة Animds',
     screenshotCaptions: {
-      'animds-preview-1': 'الشعار الرسمي من animds.ai.studio',
+      'animds-shot-home': 'الصفحة الرئيسية المباشرة لمنصة Animds — الأنمي الرائج وأحدث الحلقات',
     },
   },
   diynosk: {
     name: 'Diynosk',
     shortDescription:
-      'منصة ترفيهية خالية من الإعلانات تجمع الأفلام والمسلسلات التلفزيونية والأنمي في وجهة واحدة منظمة.',
+      'منصة سينمائية داكنة بدون إعلانات لمشاهدة واكتشاف الأفلام والمسلسلات والأنمي مع العروض التشويقية ومزامنة المكتبة ومتابعة الحلقات.',
     overview:
-      'تجمع Diynosk الأفلام والمسلسلات التلفزيونية والأنمي معاً في تجربة تصفح مريحة وخالية من الإعلانات.',
+      'تجمع Diynosk الأفلام والمسلسلات والأنمي في واجهة سوداء وقرمزية أنيقة مع قوائم الرائج والتقييمات والبحث الذكي والعروض التشويقية والمزامنة عبر الأجهزة.',
     description:
-      'Diynosk هي منصة ترفيهية مخصّصة للأفلام والمسلسلات التلفزيونية والأنمي. تجمع أنواعاً مختلفة من الترفيه في وجهة واحدة منظمة، لتقدّم للمستخدمين تجربة تصفح مريحة بدون إعلانات.',
+      'Diynosk هي منصة ترفيهية خالية من الإعلانات تجمع الأفلام والمسلسلات التلفزيونية والأنمي في مكان واحد منظّم. اكتشف الأعمال الرائجة أسبوعياً مع التقييمات والعروض التشويقية، واستخدم البحث الصوتي أو الفلاتر المتقدمة، واحفظ المفضلة وتابع الحلقات مع مزامنة تلقائية عبر أجهزتك.',
     features: [
-      'أفلام.',
-      'مسلسلات تلفزيونية.',
-      'أنمي.',
-      'اكتشاف محتوى منظّم.',
-      'تجربة خالية من الإعلانات.',
+      'دليل موحّد يجمع الأفلام والمسلسلات والأنمي.',
+      'واجهة الأعمال الرائجة أسبوعياً مع التقييمات والتريلرات.',
+      'مكتبة شخصية ومفضلة ومتابعة تقدم الحلقات.',
+      'مزامنة البيانات عبر الأجهزة عند تسجيل الدخول.',
+      'بحث صوتي وفلترة ذكية حسب التصنيف.',
+      'واجهة سينمائية داكنة خالية تماماً من الإعلانات.',
     ],
     technologies: [],
     ctaLabel: 'زيارة Diynosk',
     screenshotCaptions: {
-      'diynosk-preview-1': 'البانر الرسمي من diynosk.ai.studio',
+      'diynosk-shot-home': 'الصفحة الرئيسية المباشرة لمنصة Diynosk — أفلام ومسلسلات وأنمي',
     },
   },
   'diynosk-ai': {
     name: 'Diynosk AI',
     shortDescription:
-      'منصة ذكاء اصطناعي تجمع المساعدة والإنتاجية والإبداع ووضع عدم الاتصال في تجربة واحدة موحّدة.',
+      'استوديو ذكاء اصطناعي أسود خالص للمساعدين المخصّصين والوكلاء والإضافات وتوليد الصور والأكواد والمساحات التعاونية ووضع عدم الاتصال.',
     overview:
-      'يوفّر Diynosk AI واجهة حديثة ومرنة للتفاعل مع الذكاء الاصطناعي، بما في ذلك وضع عدم الاتصال (Offline Mode).',
+      'ابنِ وخصّص وتحدّث مع مساعدين أذكياء في مساحة عمل نظيفة تدعم جميع اللغات والمحادثة الصوتية وقراءة الصور وملفات PDF والصوت والفيديو والأكواد.',
     description:
-      'Diynosk AI هي منصة ذكاء اصطناعي مصمّمة لجمع المساعدة المتقدمة والإنتاجية والإبداع في تجربة واحدة موحّدة. تتضمن قدرات مثل وضع عدم الاتصال (Offline Mode) وميزات أخرى مدعومة بالذكاء الاصطناعي، مما يوفّر بيئة مرنة للتفاعل مع الذكاء الاصطناعي.',
+      'يجمع Diynosk AI الدردشة وتوليد الصور وأدوات البرمجة والإضافات والوكلاء المخصّصين والمساحات التعاونية الحية في استوديو أسود خالص وبسيط. استخدمه كضيف أو اربط حساب Google، وبدّل النماذج بسهولة، وثبّت التطبيق، واستفد من وضع عدم الاتصال (Offline Mode).',
     features: [
-      'وضع عدم الاتصال (Offline Mode).',
-      'مساعدة مدعومة بالذكاء الاصطناعي.',
-      'قدرات ذكية متعددة.',
-      'واجهة حديثة وموحّدة.',
+      'مساعدون مخصّصون، وكلاء (Agents)، إضافات (Plugins)، وأدوات برمجة.',
+      'فهم متعدد الوسائط: صور وPDF وصوت وفيديو وأكواد.',
+      'توليد صور ومحادثة صوتية ودعم لجميع اللغات.',
+      'مساحات تعاونية (Spaces) لمشاركة المحادثات مباشرة.',
+      'وضع عدم الاتصال (Offline Mode) وتطبيق قابل للتثبيت.',
+      'مساحة عمل سوداء نظيفة بوضع الضيف أو ربط Google.',
     ],
     technologies: [],
     ctaLabel: 'استكشف Diynosk AI',
     screenshotCaptions: {
-      'diynosk-ai-preview-1': 'الشعار الرسمي من diynosk-1.ai.studio',
-    },
-  },
-  'upcoming-slot-1': {
-    name: 'خانة مشروع قادم',
-    shortDescription:
-      'خانة قابلة للتعديل مخصّصة لإصدار قادم من ديينوسك. يمكنك تحديث الاسم والوصف والمميزات والرابط الرسمي في أي وقت.',
-    overview:
-      'لم يُعلن عن اسم مشروع مستقبلي بعد. استبدل هذه الخانة فور جاهزية التفاصيل.',
-    description:
-      'تتيح هذه البطاقة القابلة للتعديل لفريق ديينوسك تقديم منتجات مستقبلية دون إعادة تصميم الموقع. عدّلها مباشرة في src/data/projects.ts أو سجّل الدخول لإضافة وتحديث الخانات.',
-    features: [
-      'اسم ووصف قابلان للتعديل.',
-      'حالة ورابط رسمي قابلان للتهيئة.',
-      'صفحة تفاصيل مخصّصة جاهزة تلقائياً.',
-    ],
-    technologies: [],
-    ctaLabel: 'عرض التفاصيل',
-    screenshotCaptions: {
-      'upcoming-1': 'معاينة بصرية تجريدية مؤقتة',
-    },
-  },
-  'upcoming-slot-2': {
-    name: 'خانة مشروع قادم 02',
-    shortDescription:
-      'خانة قابلة للتعديل مخصّصة لمنتج قادم آخر من ديينوسك قيد التخطيط.',
-    overview:
-      'لم يُعلن عن اسم مشروع مستقبلي بعد. استبدل هذه الخانة فور جاهزية التفاصيل.',
-    description:
-      'مصمّمة بحيث يتوسع دليل منظومة ديينوسك بصورة طبيعية مع دخول تطبيقات ومنصات جديدة مرحلة التطوير.',
-    features: [
-      'إعداد مركزي للمشاريع.',
-      'يدعم روابط المواقع الرسمية أو إصدارات GitHub.',
-      'دعم ثنائي اللغة كامل للعربية والإنجليزية.',
-    ],
-    technologies: [],
-    ctaLabel: 'عرض التفاصيل',
-    screenshotCaptions: {
-      'upcoming-2': 'معاينة بصرية تجريدية مؤقتة',
+      'diynosk-ai-shot-workspace': 'واجهة Diynosk AI المباشرة — الإضافات والوكلاء والأكواد والمساحات',
     },
   },
 };
